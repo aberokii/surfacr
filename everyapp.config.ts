@@ -114,6 +114,11 @@ export default {
       generate: true,
       why: "Encrypts the Shopify crawler-access signatures that audits of protected stores send.",
     },
+    {
+      name: "SURFACR_SECRET_KEY",
+      generate: true,
+      why: "Encrypts Surfacr's saved WordPress passwords, GitHub tokens, webhook secrets and the buyer's own API keys.",
+    },
   ],
   // Optional, each all or nothing: OpenSEO opens without them.
   features: {

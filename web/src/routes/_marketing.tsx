@@ -14,7 +14,6 @@ export const Route = createFileRoute("/_marketing")({
 });
 
 function MarketingLayout() {
-  const { githubStarCount } = Route.useLoaderData();
   const { pathname } = useLocation();
 
   // The home route owns the full viewport width and footer;
@@ -38,7 +37,7 @@ function MarketingLayout() {
 
   return (
     <main className="fd-light min-h-screen bg-[var(--color-surface)] text-[var(--color-brand)]">
-      <SiteHeader githubStarCount={githubStarCount} />
+      <SiteHeader />
 
       {isHome ? (
         <Outlet />

@@ -1,14 +1,24 @@
+import { env } from "cloudflare:workers";
 import { createFileRoute } from "@tanstack/react-router";
 
-const PLAUSIBLE_SCRIPT_URL =
-  "https://plausible.io/js/pa-f6y3kIQsae-ldmIxlnaPu.js";
+// Plausible's per-site script (https://plausible.io/js/pa-....js) for
+// Surfacr's own Plausible site. Without PLAUSIBLE_SCRIPT_URL the worker serves
+// a no-op stub, so no visit is counted anywhere.
+function plausibleScriptUrl() {
+  const value: unknown = Reflect.get(env, "PLAUSIBLE_SCRIPT_URL");
+  return typeof value === "string" && value.startsWith("https://plausible.io/")
+    ? value
+    : null;
+}
 
 export const Route = createFileRoute("/js/script.js")({
   server: {
     handlers: {
       GET: async () => {
+        const scriptUrl = plausibleScriptUrl();
+        if (!scriptUrl) return buildFallbackScriptResponse();
         try {
-          const upstreamResponse = await fetch(PLAUSIBLE_SCRIPT_URL);
+          const upstreamResponse = await fetch(scriptUrl);
 
           if (!upstreamResponse.ok) {
             return buildFallbackScriptResponse();

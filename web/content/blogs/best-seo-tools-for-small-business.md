@@ -89,15 +89,15 @@ If you're a local business, also claim your free [Google Business Profile](https
 
 Ahrefs runs its own crawler, has recorded 35 trillion backlinks, and updates its index every 15 to 30 minutes. If link building is how you grow, no other tool here matches its backlink data.
 
-- **What it costs:** Lite is $129 a month for one user, with 1,000 credits a month. Starter is $29 a month with 200 credits and no MCP. There's no free trial. See our [Ahrefs pricing breakdown](/ahrefs-pricing).
-- **The catch:** opening a report uses a credit, and so does each filter you apply, so exploring runs credits down fast. See [Ahrefs alternatives](/ahrefs-alternative).
+- **What it costs:** Lite is $129 a month for one user, with 1,000 credits a month. Starter is $29 a month with 200 credits and no MCP. There's no free trial.
+- **The catch:** opening a report uses a credit, and so does each filter you apply, so exploring runs credits down fast.
 
 ## Semrush: SEO, ads, and content in one suite
 
 Semrush is the biggest all-in-one marketing suite. Next to keyword research, rank tracking, and site audits, it sells toolkits for competitors' ads, content writing, local listings, and traffic and market data.
 
-- **What it costs:** the SEO plan is $139 a month, or $1,408 for a year paid upfront (about $117 a month), for 5 websites and 500 tracked keywords. AI visibility tracking and MCP access start with the Starter plan at $199. Full details are in our [Semrush pricing breakdown](/semrush-pricing).
-- **The catch:** the toolkits are extra. Local is $30 or $60 a month per location, Advertising is $99 or more, and each extra user is $45 a month or more. See [Semrush alternatives](/semrush-alternative).
+- **What it costs:** the SEO plan is $139 a month, or $1,408 for a year paid upfront (about $117 a month), for 5 websites and 500 tracked keywords. AI visibility tracking and MCP access start with the Starter plan at $199.
+- **The catch:** the toolkits are extra. Local is $30 or $60 a month per location, Advertising is $99 or more, and each extra user is $45 a month or more.
 
 ## SE Ranking: the most tracked keywords for the price
 

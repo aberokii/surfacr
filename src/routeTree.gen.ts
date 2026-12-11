@@ -81,9 +81,15 @@ import { Route as AppPProjectIdReportsTemplatesRouteImport } from './routes/_app
 import { Route as AppPProjectIdSettingsIndexRouteImport } from './routes/_app/p/$projectId/settings/index'
 import { Route as AppPProjectIdSettingsContextRouteImport } from './routes/_app/p/$projectId/settings/context'
 import { Route as AppPProjectIdSettingsIntegrationsRouteImport } from './routes/_app/p/$projectId/settings/integrations'
+import { Route as AppPProjectIdSurfacrIndexRouteImport } from './routes/_app/p/$projectId/surfacr/index'
+import { Route as AppPProjectIdSurfacrConnectionRouteImport } from './routes/_app/p/$projectId/surfacr/connection'
+import { Route as AppPProjectIdSurfacrKeysRouteImport } from './routes/_app/p/$projectId/surfacr/keys'
+import { Route as AppPProjectIdSurfacrOpportunitiesRouteImport } from './routes/_app/p/$projectId/surfacr/opportunities'
 import { Route as ReportMapGrantZXYRouteImport } from './routes/report-map/$grant/$z/$x/$y'
 import { Route as AppPProjectIdAiVisibilityPromptsPromptIdRouteImport } from './routes/_app/p/$projectId/ai-visibility/prompts/$promptId'
 import { Route as AppPProjectIdAuditIssuesResultIdRouteImport } from './routes/_app/p/$projectId/audit/issues/$resultId'
+import { Route as AppPProjectIdSurfacrPagesIndexRouteImport } from './routes/_app/p/$projectId/surfacr/pages/index'
+import { Route as AppPProjectIdSurfacrPagesPageIdRouteImport } from './routes/_app/p/$projectId/surfacr/pages/$pageId'
 import { Route as ApiLocalSeoMapsProjectIdZXYRouteImport } from './routes/api/local-seo/maps/$projectId/$z/$x/$y'
 
 const AppRouteRoute = AppRouteRouteImport.update({
@@ -464,6 +470,30 @@ const AppPProjectIdSettingsIntegrationsRoute =
     path: '/integrations',
     getParentRoute: () => AppPProjectIdSettingsRoute,
   } as any)
+const AppPProjectIdSurfacrIndexRoute =
+  AppPProjectIdSurfacrIndexRouteImport.update({
+    id: '/surfacr/',
+    path: '/surfacr/',
+    getParentRoute: () => AppPProjectIdRouteRoute,
+  } as any)
+const AppPProjectIdSurfacrConnectionRoute =
+  AppPProjectIdSurfacrConnectionRouteImport.update({
+    id: '/surfacr/connection',
+    path: '/surfacr/connection',
+    getParentRoute: () => AppPProjectIdRouteRoute,
+  } as any)
+const AppPProjectIdSurfacrKeysRoute =
+  AppPProjectIdSurfacrKeysRouteImport.update({
+    id: '/surfacr/keys',
+    path: '/surfacr/keys',
+    getParentRoute: () => AppPProjectIdRouteRoute,
+  } as any)
+const AppPProjectIdSurfacrOpportunitiesRoute =
+  AppPProjectIdSurfacrOpportunitiesRouteImport.update({
+    id: '/surfacr/opportunities',
+    path: '/surfacr/opportunities',
+    getParentRoute: () => AppPProjectIdRouteRoute,
+  } as any)
 const ReportMapGrantZXYRoute = ReportMapGrantZXYRouteImport.update({
   id: '/report-map/$grant/$z/$x/$y',
   path: '/report-map/$grant/$z/$x/$y',
@@ -479,6 +509,18 @@ const AppPProjectIdAuditIssuesResultIdRoute =
   AppPProjectIdAuditIssuesResultIdRouteImport.update({
     id: '/audit/issues/$resultId',
     path: '/audit/issues/$resultId',
+    getParentRoute: () => AppPProjectIdRouteRoute,
+  } as any)
+const AppPProjectIdSurfacrPagesIndexRoute =
+  AppPProjectIdSurfacrPagesIndexRouteImport.update({
+    id: '/surfacr/pages/',
+    path: '/surfacr/pages/',
+    getParentRoute: () => AppPProjectIdRouteRoute,
+  } as any)
+const AppPProjectIdSurfacrPagesPageIdRoute =
+  AppPProjectIdSurfacrPagesPageIdRouteImport.update({
+    id: '/surfacr/pages/$pageId',
+    path: '/surfacr/pages/$pageId',
     getParentRoute: () => AppPProjectIdRouteRoute,
   } as any)
 const ApiLocalSeoMapsProjectIdZXYRoute =
@@ -552,6 +594,9 @@ export interface FileRoutesByFullPath {
   '/p/$projectId/reports/templates': typeof AppPProjectIdReportsTemplatesRoute
   '/p/$projectId/settings/context': typeof AppPProjectIdSettingsContextRoute
   '/p/$projectId/settings/integrations': typeof AppPProjectIdSettingsIntegrationsRoute
+  '/p/$projectId/surfacr/connection': typeof AppPProjectIdSurfacrConnectionRoute
+  '/p/$projectId/surfacr/keys': typeof AppPProjectIdSurfacrKeysRoute
+  '/p/$projectId/surfacr/opportunities': typeof AppPProjectIdSurfacrOpportunitiesRoute
   '/report-map/$grant/$z/$x/$y': typeof ReportMapGrantZXYRoute
   '/p/$projectId/ai-visibility/': typeof AppPProjectIdAiVisibilityIndexRoute
   '/p/$projectId/audit/': typeof AppPProjectIdAuditIndexRoute
@@ -559,8 +604,11 @@ export interface FileRoutesByFullPath {
   '/p/$projectId/rank-tracking/': typeof AppPProjectIdRankTrackingIndexRoute
   '/p/$projectId/reports/': typeof AppPProjectIdReportsIndexRoute
   '/p/$projectId/settings/': typeof AppPProjectIdSettingsIndexRoute
+  '/p/$projectId/surfacr/': typeof AppPProjectIdSurfacrIndexRoute
   '/p/$projectId/ai-visibility/prompts/$promptId': typeof AppPProjectIdAiVisibilityPromptsPromptIdRoute
   '/p/$projectId/audit/issues/$resultId': typeof AppPProjectIdAuditIssuesResultIdRoute
+  '/p/$projectId/surfacr/pages/$pageId': typeof AppPProjectIdSurfacrPagesPageIdRoute
+  '/p/$projectId/surfacr/pages/': typeof AppPProjectIdSurfacrPagesIndexRoute
   '/api/local-seo/maps/$projectId/$z/$x/$y': typeof ApiLocalSeoMapsProjectIdZXYRoute
 }
 export interface FileRoutesByTo {
@@ -621,6 +669,9 @@ export interface FileRoutesByTo {
   '/p/$projectId/reports/templates': typeof AppPProjectIdReportsTemplatesRoute
   '/p/$projectId/settings/context': typeof AppPProjectIdSettingsContextRoute
   '/p/$projectId/settings/integrations': typeof AppPProjectIdSettingsIntegrationsRoute
+  '/p/$projectId/surfacr/connection': typeof AppPProjectIdSurfacrConnectionRoute
+  '/p/$projectId/surfacr/keys': typeof AppPProjectIdSurfacrKeysRoute
+  '/p/$projectId/surfacr/opportunities': typeof AppPProjectIdSurfacrOpportunitiesRoute
   '/report-map/$grant/$z/$x/$y': typeof ReportMapGrantZXYRoute
   '/p/$projectId/ai-visibility': typeof AppPProjectIdAiVisibilityIndexRoute
   '/p/$projectId/audit': typeof AppPProjectIdAuditIndexRoute
@@ -628,8 +679,11 @@ export interface FileRoutesByTo {
   '/p/$projectId/rank-tracking': typeof AppPProjectIdRankTrackingIndexRoute
   '/p/$projectId/reports': typeof AppPProjectIdReportsIndexRoute
   '/p/$projectId/settings': typeof AppPProjectIdSettingsIndexRoute
+  '/p/$projectId/surfacr': typeof AppPProjectIdSurfacrIndexRoute
   '/p/$projectId/ai-visibility/prompts/$promptId': typeof AppPProjectIdAiVisibilityPromptsPromptIdRoute
   '/p/$projectId/audit/issues/$resultId': typeof AppPProjectIdAuditIssuesResultIdRoute
+  '/p/$projectId/surfacr/pages/$pageId': typeof AppPProjectIdSurfacrPagesPageIdRoute
+  '/p/$projectId/surfacr/pages': typeof AppPProjectIdSurfacrPagesIndexRoute
   '/api/local-seo/maps/$projectId/$z/$x/$y': typeof ApiLocalSeoMapsProjectIdZXYRoute
 }
 export interface FileRoutesById {
@@ -700,6 +754,9 @@ export interface FileRoutesById {
   '/_app/p/$projectId/reports/templates': typeof AppPProjectIdReportsTemplatesRoute
   '/_app/p/$projectId/settings/context': typeof AppPProjectIdSettingsContextRoute
   '/_app/p/$projectId/settings/integrations': typeof AppPProjectIdSettingsIntegrationsRoute
+  '/_app/p/$projectId/surfacr/connection': typeof AppPProjectIdSurfacrConnectionRoute
+  '/_app/p/$projectId/surfacr/keys': typeof AppPProjectIdSurfacrKeysRoute
+  '/_app/p/$projectId/surfacr/opportunities': typeof AppPProjectIdSurfacrOpportunitiesRoute
   '/report-map/$grant/$z/$x/$y': typeof ReportMapGrantZXYRoute
   '/_app/p/$projectId/ai-visibility/': typeof AppPProjectIdAiVisibilityIndexRoute
   '/_app/p/$projectId/audit/': typeof AppPProjectIdAuditIndexRoute
@@ -707,8 +764,11 @@ export interface FileRoutesById {
   '/_app/p/$projectId/rank-tracking/': typeof AppPProjectIdRankTrackingIndexRoute
   '/_app/p/$projectId/reports/': typeof AppPProjectIdReportsIndexRoute
   '/_app/p/$projectId/settings/': typeof AppPProjectIdSettingsIndexRoute
+  '/_app/p/$projectId/surfacr/': typeof AppPProjectIdSurfacrIndexRoute
   '/_app/p/$projectId/ai-visibility/prompts/$promptId': typeof AppPProjectIdAiVisibilityPromptsPromptIdRoute
   '/_app/p/$projectId/audit/issues/$resultId': typeof AppPProjectIdAuditIssuesResultIdRoute
+  '/_app/p/$projectId/surfacr/pages/$pageId': typeof AppPProjectIdSurfacrPagesPageIdRoute
+  '/_app/p/$projectId/surfacr/pages/': typeof AppPProjectIdSurfacrPagesIndexRoute
   '/api/local-seo/maps/$projectId/$z/$x/$y': typeof ApiLocalSeoMapsProjectIdZXYRoute
 }
 export interface FileRouteTypes {
@@ -777,6 +837,9 @@ export interface FileRouteTypes {
     | '/p/$projectId/reports/templates'
     | '/p/$projectId/settings/context'
     | '/p/$projectId/settings/integrations'
+    | '/p/$projectId/surfacr/connection'
+    | '/p/$projectId/surfacr/keys'
+    | '/p/$projectId/surfacr/opportunities'
     | '/report-map/$grant/$z/$x/$y'
     | '/p/$projectId/ai-visibility/'
     | '/p/$projectId/audit/'
@@ -784,8 +847,11 @@ export interface FileRouteTypes {
     | '/p/$projectId/rank-tracking/'
     | '/p/$projectId/reports/'
     | '/p/$projectId/settings/'
+    | '/p/$projectId/surfacr/'
     | '/p/$projectId/ai-visibility/prompts/$promptId'
     | '/p/$projectId/audit/issues/$resultId'
+    | '/p/$projectId/surfacr/pages/$pageId'
+    | '/p/$projectId/surfacr/pages/'
     | '/api/local-seo/maps/$projectId/$z/$x/$y'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -846,6 +912,9 @@ export interface FileRouteTypes {
     | '/p/$projectId/reports/templates'
     | '/p/$projectId/settings/context'
     | '/p/$projectId/settings/integrations'
+    | '/p/$projectId/surfacr/connection'
+    | '/p/$projectId/surfacr/keys'
+    | '/p/$projectId/surfacr/opportunities'
     | '/report-map/$grant/$z/$x/$y'
     | '/p/$projectId/ai-visibility'
     | '/p/$projectId/audit'
@@ -853,8 +922,11 @@ export interface FileRouteTypes {
     | '/p/$projectId/rank-tracking'
     | '/p/$projectId/reports'
     | '/p/$projectId/settings'
+    | '/p/$projectId/surfacr'
     | '/p/$projectId/ai-visibility/prompts/$promptId'
     | '/p/$projectId/audit/issues/$resultId'
+    | '/p/$projectId/surfacr/pages/$pageId'
+    | '/p/$projectId/surfacr/pages'
     | '/api/local-seo/maps/$projectId/$z/$x/$y'
   id:
     | '__root__'
@@ -924,6 +996,9 @@ export interface FileRouteTypes {
     | '/_app/p/$projectId/reports/templates'
     | '/_app/p/$projectId/settings/context'
     | '/_app/p/$projectId/settings/integrations'
+    | '/_app/p/$projectId/surfacr/connection'
+    | '/_app/p/$projectId/surfacr/keys'
+    | '/_app/p/$projectId/surfacr/opportunities'
     | '/report-map/$grant/$z/$x/$y'
     | '/_app/p/$projectId/ai-visibility/'
     | '/_app/p/$projectId/audit/'
@@ -931,8 +1006,11 @@ export interface FileRouteTypes {
     | '/_app/p/$projectId/rank-tracking/'
     | '/_app/p/$projectId/reports/'
     | '/_app/p/$projectId/settings/'
+    | '/_app/p/$projectId/surfacr/'
     | '/_app/p/$projectId/ai-visibility/prompts/$promptId'
     | '/_app/p/$projectId/audit/issues/$resultId'
+    | '/_app/p/$projectId/surfacr/pages/$pageId'
+    | '/_app/p/$projectId/surfacr/pages/'
     | '/api/local-seo/maps/$projectId/$z/$x/$y'
   fileRoutesById: FileRoutesById
 }
@@ -1475,6 +1553,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppPProjectIdSettingsIntegrationsRouteImport
       parentRoute: typeof AppPProjectIdSettingsRoute
     }
+    '/_app/p/$projectId/surfacr/': {
+      id: '/_app/p/$projectId/surfacr/'
+      path: '/surfacr'
+      fullPath: '/p/$projectId/surfacr/'
+      preLoaderRoute: typeof AppPProjectIdSurfacrIndexRouteImport
+      parentRoute: typeof AppPProjectIdRouteRoute
+    }
+    '/_app/p/$projectId/surfacr/connection': {
+      id: '/_app/p/$projectId/surfacr/connection'
+      path: '/surfacr/connection'
+      fullPath: '/p/$projectId/surfacr/connection'
+      preLoaderRoute: typeof AppPProjectIdSurfacrConnectionRouteImport
+      parentRoute: typeof AppPProjectIdRouteRoute
+    }
+    '/_app/p/$projectId/surfacr/keys': {
+      id: '/_app/p/$projectId/surfacr/keys'
+      path: '/surfacr/keys'
+      fullPath: '/p/$projectId/surfacr/keys'
+      preLoaderRoute: typeof AppPProjectIdSurfacrKeysRouteImport
+      parentRoute: typeof AppPProjectIdRouteRoute
+    }
+    '/_app/p/$projectId/surfacr/opportunities': {
+      id: '/_app/p/$projectId/surfacr/opportunities'
+      path: '/surfacr/opportunities'
+      fullPath: '/p/$projectId/surfacr/opportunities'
+      preLoaderRoute: typeof AppPProjectIdSurfacrOpportunitiesRouteImport
+      parentRoute: typeof AppPProjectIdRouteRoute
+    }
     '/report-map/$grant/$z/$x/$y': {
       id: '/report-map/$grant/$z/$x/$y'
       path: '/report-map/$grant/$z/$x/$y'
@@ -1494,6 +1600,20 @@ declare module '@tanstack/react-router' {
       path: '/audit/issues/$resultId'
       fullPath: '/p/$projectId/audit/issues/$resultId'
       preLoaderRoute: typeof AppPProjectIdAuditIssuesResultIdRouteImport
+      parentRoute: typeof AppPProjectIdRouteRoute
+    }
+    '/_app/p/$projectId/surfacr/pages/': {
+      id: '/_app/p/$projectId/surfacr/pages/'
+      path: '/surfacr/pages'
+      fullPath: '/p/$projectId/surfacr/pages/'
+      preLoaderRoute: typeof AppPProjectIdSurfacrPagesIndexRouteImport
+      parentRoute: typeof AppPProjectIdRouteRoute
+    }
+    '/_app/p/$projectId/surfacr/pages/$pageId': {
+      id: '/_app/p/$projectId/surfacr/pages/$pageId'
+      path: '/surfacr/pages/$pageId'
+      fullPath: '/p/$projectId/surfacr/pages/$pageId'
+      preLoaderRoute: typeof AppPProjectIdSurfacrPagesPageIdRouteImport
       parentRoute: typeof AppPProjectIdRouteRoute
     }
     '/api/local-seo/maps/$projectId/$z/$x/$y': {
@@ -1607,9 +1727,15 @@ interface AppPProjectIdRouteRouteChildren {
   AppPProjectIdIndexRoute: typeof AppPProjectIdIndexRoute
   AppPProjectIdReportsReportIdRoute: typeof AppPProjectIdReportsReportIdRoute
   AppPProjectIdReportsTemplatesRoute: typeof AppPProjectIdReportsTemplatesRoute
+  AppPProjectIdSurfacrConnectionRoute: typeof AppPProjectIdSurfacrConnectionRoute
+  AppPProjectIdSurfacrKeysRoute: typeof AppPProjectIdSurfacrKeysRoute
+  AppPProjectIdSurfacrOpportunitiesRoute: typeof AppPProjectIdSurfacrOpportunitiesRoute
   AppPProjectIdAuditIndexRoute: typeof AppPProjectIdAuditIndexRoute
   AppPProjectIdReportsIndexRoute: typeof AppPProjectIdReportsIndexRoute
+  AppPProjectIdSurfacrIndexRoute: typeof AppPProjectIdSurfacrIndexRoute
   AppPProjectIdAuditIssuesResultIdRoute: typeof AppPProjectIdAuditIssuesResultIdRoute
+  AppPProjectIdSurfacrPagesPageIdRoute: typeof AppPProjectIdSurfacrPagesPageIdRoute
+  AppPProjectIdSurfacrPagesIndexRoute: typeof AppPProjectIdSurfacrPagesIndexRoute
 }
 
 const AppPProjectIdRouteRouteChildren: AppPProjectIdRouteRouteChildren = {
@@ -1629,9 +1755,16 @@ const AppPProjectIdRouteRouteChildren: AppPProjectIdRouteRouteChildren = {
   AppPProjectIdIndexRoute: AppPProjectIdIndexRoute,
   AppPProjectIdReportsReportIdRoute: AppPProjectIdReportsReportIdRoute,
   AppPProjectIdReportsTemplatesRoute: AppPProjectIdReportsTemplatesRoute,
+  AppPProjectIdSurfacrConnectionRoute: AppPProjectIdSurfacrConnectionRoute,
+  AppPProjectIdSurfacrKeysRoute: AppPProjectIdSurfacrKeysRoute,
+  AppPProjectIdSurfacrOpportunitiesRoute:
+    AppPProjectIdSurfacrOpportunitiesRoute,
   AppPProjectIdAuditIndexRoute: AppPProjectIdAuditIndexRoute,
   AppPProjectIdReportsIndexRoute: AppPProjectIdReportsIndexRoute,
+  AppPProjectIdSurfacrIndexRoute: AppPProjectIdSurfacrIndexRoute,
   AppPProjectIdAuditIssuesResultIdRoute: AppPProjectIdAuditIssuesResultIdRoute,
+  AppPProjectIdSurfacrPagesPageIdRoute: AppPProjectIdSurfacrPagesPageIdRoute,
+  AppPProjectIdSurfacrPagesIndexRoute: AppPProjectIdSurfacrPagesIndexRoute,
 }
 
 const AppPProjectIdRouteRouteWithChildren =

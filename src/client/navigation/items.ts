@@ -1,5 +1,9 @@
 import {
   Bookmark,
+  KeyRound,
+  Lightbulb,
+  Plug,
+  Rocket,
   Bot,
   Brain,
   ChartLine,
@@ -17,6 +21,34 @@ import { linkOptions } from "@tanstack/react-router";
 import { GoogleGlyphMuted } from "@/client/features/gsc/GoogleGlyph";
 
 const projectNavItems = [
+  {
+    to: "/p/$projectId/surfacr" as const,
+    label: "Surfacr",
+    icon: Rocket,
+    activeOptions: { exact: true, includeSearch: false },
+  },
+  {
+    to: "/p/$projectId/surfacr/opportunities" as const,
+    label: "Opportunities",
+    icon: Lightbulb,
+  },
+  {
+    to: "/p/$projectId/surfacr/pages" as const,
+    label: "Pages",
+    icon: FileText,
+    // Also active on a page's review screen.
+    activeOptions: { includeSearch: false },
+  },
+  {
+    to: "/p/$projectId/surfacr/connection" as const,
+    label: "Connection",
+    icon: Plug,
+  },
+  {
+    to: "/p/$projectId/surfacr/keys" as const,
+    label: "API Keys",
+    icon: KeyRound,
+  },
   {
     to: "/p/$projectId" as const,
     label: "Dashboard",
@@ -125,44 +157,41 @@ export function getProjectNavGroups(projectId: string) {
   const byPath = (path: (typeof projectNavItems)[number]["to"]) =>
     all.find((i) => i.to === path)!;
 
+  // Surfacr first. Domain Overview, Backlinks, Rank Tracking, Local SEO, Site
+  // Audit, Saved Keywords, Prompt Explorer and Reports are left out of the
+  // navigation; their routes still load by URL.
   return [
     {
-      label: "Overview",
-      items: [byPath("/p/$projectId")],
-    },
-    {
-      label: "Research",
+      label: "Surfacr",
       items: [
-        byPath("/p/$projectId/keywords"),
-        byPath("/p/$projectId/domain"),
-        byPath("/p/$projectId/backlinks"),
+        byPath("/p/$projectId/surfacr"),
+        byPath("/p/$projectId/surfacr/opportunities"),
+        byPath("/p/$projectId/surfacr/pages"),
+        byPath("/p/$projectId/surfacr/connection"),
+        byPath("/p/$projectId/surfacr/keys"),
       ],
     },
     {
       label: "AI Visibility",
       items: [
         byPath("/p/$projectId/ai-visibility/research"),
-        byPath("/p/$projectId/prompt-explorer"),
         byPath("/p/$projectId/ai-visibility"),
       ],
+    },
+    {
+      label: "Research",
+      items: [byPath("/p/$projectId/keywords")],
     },
     {
       label: "My Site",
       items: [
         byPath("/p/$projectId/search-performance"),
-        byPath("/p/$projectId/rank-tracking"),
-        byPath("/p/$projectId/local-seo"),
-        byPath("/p/$projectId/saved"),
-        byPath("/p/$projectId/audit"),
+        byPath("/p/$projectId/context"),
       ],
     },
     {
-      label: "AI Tools",
-      items: [
-        byPath("/p/$projectId/reports"),
-        byPath("/p/$projectId/context"),
-        aiNavItem,
-      ],
+      label: "Overview",
+      items: [byPath("/p/$projectId"), aiNavItem],
     },
   ];
 }

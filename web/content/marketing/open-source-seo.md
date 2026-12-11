@@ -39,7 +39,7 @@ Both need a DataForSEO API key. The [self-hosting guide](/docs/self-hosting) cov
 
 ### Is there an open source alternative to Semrush or Ahrefs?
 
-Yes. OpenSEO is MIT-licensed and covers the work most people use those tools for: keyword research, rank tracking, backlinks, site audits and competitor research. Semrush and Ahrefs run their own crawlers and have bigger keyword and backlink databases. OpenSEO buys its data from DataForSEO and charges by usage. See the full comparisons with [Semrush](/semrush-alternative) and [Ahrefs](/ahrefs-alternative), or our list of [other open source SEO tools](/blogs/best-open-source-seo-tools).
+Yes. OpenSEO is MIT-licensed and covers the work most people use those tools for: keyword research, rank tracking, backlinks, site audits and competitor research. Semrush and Ahrefs run their own crawlers and have bigger keyword and backlink databases. OpenSEO buys its data from DataForSEO and charges by usage. See our list of [other open source SEO tools](/blogs/best-open-source-seo-tools).
 
 ### Is there an SEO tool I can self-host?
 

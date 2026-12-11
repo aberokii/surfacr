@@ -1,0 +1,57 @@
+---
+title: "Why Surfacr runs on your own AI key"
+description: "Surfacr costs $99 once. Your own OpenRouter key pays for the AI work, about $1-4 a month at default settings by our estimate, with no markup and a limit you set."
+faq:
+  - q: "Which keys do I need?"
+    a: "One OpenRouter API key is required. It pays for researching, writing and checking AI answers. A DataForSEO key is optional and adds real search volumes, keyword difficulty and Google's top 10 results."
+  - q: "Can Surfacr run up a big bill on my key?"
+    a: "Surfacr writes at most 2 pages a week per site by default, and re-checks each page's question once a month. To be certain, set a monthly credit limit on the key in OpenRouter. OpenRouter stops the key when it reaches the limit."
+  - q: "What happens if my key runs out of credit or I revoke it?"
+    a: "Autopilot stops trying, records why, and shows it in the app. It doesn't keep failing in the background. Add credit or save a new key and it picks up again."
+  - q: "Do you ever use your own key for my pages?"
+    a: "No. Our keys never pay for a buyer's research or writing."
+  - q: "Can I choose the model?"
+    a: "Yes. The model is a setting with a default and a fallback list, so if a model is retired, Surfacr moves to the next one instead of stopping."
+---
+
+**Short answer:** a one-time $99 can't pay for years of AI calls, so Surfacr uses your OpenRouter key. You pay OpenRouter directly at its listed prices, with no markup from us. At default settings that's about $1-4 a month by our estimate, and you can set a hard monthly limit on the key.
+
+## Why not just charge a subscription?
+
+Because the subscription would mostly be a markup on the same AI calls. Writers in this category charge $49-$99 a month. Our own estimate of the AI cost for 2 pages a week is a few dollars a month. Bring-your-own-key means you pay that cost and nothing else, and nobody has to throttle your account to protect a margin.
+
+It also keeps the lifetime promise honest. If we paid for your AI usage, every year you kept Surfacr running would cost us money, and the only way to keep going would be caps, "fair use" limits, or a new plan to upsell you to.
+
+## What it costs at default settings
+
+Estimates from OpenRouter's prices on December 11, 2026. Your bill depends on the model you choose.
+
+| What Surfacr does                                                         | How often                                | Estimated cost                             |
+| ------------------------------------------------------------------------- | ---------------------------------------- | ------------------------------------------ |
+| Research and write a page, with one rewrite if the quality check fails it | 2 a week, about 9 a month                | $0.70-1.50 with Gemini Flash (the default) |
+| Find new questions when the queue runs low                                | About once a month                       | $0.10-0.60                                 |
+| Re-check each published page's question in an AI answer                   | Monthly; about 50 pages after six months | $0.30-1.00                                 |
+| **Total**                                                                 |                                          | **About $1-4 a month**                     |
+
+A premium writer such as Claude Sonnet costs about twice as much per page. The app shows the estimate for your own settings.
+
+The pricing page has a calculator if you want to try other settings.
+
+## How to create an OpenRouter key with a spend limit
+
+1. Sign up at [openrouter.ai](https://openrouter.ai) and add credit. Five or ten dollars lasts a while at default settings.
+2. Open **Keys** and create a new key named "Surfacr".
+3. Set a **credit limit** on the key, for example $10, and set it to reset **monthly**. OpenRouter [supports per-key limits](https://openrouter.ai/docs/api-reference/api-keys/create-api-key) with daily, weekly or monthly resets.
+4. Paste the key into Surfacr's settings. Surfacr checks it with a small test call before saving.
+
+## What Surfacr does with your key
+
+- It's encrypted before it's stored and never sent back to your browser. Settings show only that a key is saved, its last 4 characters and when it was verified.
+- It's used only for your own sites' research, writing and checks.
+- You can replace or remove it any time, and revoking it in OpenRouter cuts Surfacr off immediately.
+
+## DataForSEO is optional
+
+Without DataForSEO, Surfacr researches with AI web search and marks search volume as unknown. With it, opportunities carry real search volumes and difficulty, and briefs use Google's top 10. DataForSEO [requires a $50 minimum first payment](https://dataforseo.com/help-center/minimum-payment), the balance doesn't expire, and Surfacr's planning calls use a small part of it each month.
+
+<BuyButton />

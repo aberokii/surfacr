@@ -13,9 +13,8 @@ import { render } from "takumi-js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const DIST_DIR = join(__dirname, "../dist/client");
-const LOGO = `data:image/png;base64,${readFileSync(
-  join(__dirname, "../public/android-chrome-192x192.png"),
-).toString("base64")}`;
+// The domain printed on each card, from the same SITE_URL the pages use.
+const CARD_HOST = new URL(process.env.SITE_URL ?? "https://surfacr.com").host;
 
 function readMeta(html, property) {
   const match = html.match(
@@ -53,16 +52,10 @@ function card(title) {
     h(
       "div",
       { style: { display: "flex", alignItems: "center", gap: 20 } },
-      h("img", {
-        src: LOGO,
-        width: 64,
-        height: 64,
-        style: { borderRadius: 14 },
-      }),
       h(
         "div",
         { style: { fontSize: 34, fontWeight: 600, letterSpacing: -1 } },
-        "OpenSEO",
+        "Surfacr",
       ),
     ),
     h(
@@ -100,7 +93,7 @@ function card(title) {
           color: "#65716b",
         },
       },
-      "openseo.so",
+      CARD_HOST,
     ),
   );
 }

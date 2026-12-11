@@ -1,8 +1,10 @@
 import { FREE_TOOL_PATHS } from "@/lib/free-tools/free-tool-paths";
+import { SURFACR_INDEXED_PATHS } from "@/lib/surfacr-indexed-paths";
 
-const DEFAULT_SITE_URL = "https://openseo.so";
+// Placeholder until the domain is decided; set SITE_URL at build time.
+const DEFAULT_SITE_URL = "https://surfacr.com";
 const DEFAULT_SOCIAL_IMAGE_PATH = "/social-card.jpg";
-const DEFAULT_SOCIAL_IMAGE_ALT = "OpenSEO product preview";
+const DEFAULT_SOCIAL_IMAGE_ALT = "Surfacr";
 
 export const SITE_URL = (
   process.env.SITE_URL ??
@@ -29,10 +31,6 @@ const TITLE_CARD_PATHS = [
   "/blogs/",
   "/library/",
   "/openseo-vs-dataforseo",
-  "/semrush-alternative",
-  "/semrush-pricing",
-  "/ahrefs-alternative",
-  "/ahrefs-pricing",
   ...Object.values(FREE_TOOL_PATHS),
 ];
 
@@ -88,11 +86,14 @@ export function buildPageSeo({
     ? title
     : (imageAlt ?? DEFAULT_SOCIAL_IMAGE_ALT);
 
+  const indexed = SURFACR_INDEXED_PATHS.includes(canonicalPath);
+
   return {
     meta: [
       { title: fullTitle },
+      ...(indexed ? [] : [{ name: "robots", content: "noindex, follow" }]),
       ...(description ? [{ name: "description", content: description }] : []),
-      { property: "og:site_name", content: "OpenSEO" },
+      { property: "og:site_name", content: "Surfacr" },
       { property: "og:type", content: ogType },
       { property: "og:title", content: fullTitle },
       ...(description

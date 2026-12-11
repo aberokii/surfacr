@@ -19,7 +19,7 @@ That freed up most of the time a build used to take, and Matt decided to spend i
 
 He picked OpenSEO for two reasons.
 
-The first is MCP. OpenSEO's [MCP server](/docs/mcp) brings keyword and ranking data into the chat where he already works with his agent. He described it as the key data you'd otherwise pay about $100 a month for in an SEO tool like [Semrush](/semrush-alternative).
+The first is MCP. OpenSEO's [MCP server](/docs/mcp) brings keyword and ranking data into the chat where he already works with his agent. He described it as the key data you'd otherwise pay about $100 a month for in an SEO tool like Semrush.
 
 The second is local search volume, the feature he likes most. National volume isn't much use to a cafe on an island. In OpenSEO's [keyword research](/features/keyword-research) you can set a city, county or region for each seed.
 

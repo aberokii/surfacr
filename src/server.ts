@@ -368,6 +368,13 @@ export default {
         await runScheduledAiVisibility();
       }),
       withPgClient(() => sendFirstAuditEmails()),
+      // Surfacr autopilot does call providers (writing a page), each call
+      // carrying the organization that owns the project.
+      withPgClient(async () => {
+        const { runScheduledSurfacrAutopilot } =
+          await import("@/server/features/surfacr/services/scheduledAutopilot");
+        await runScheduledSurfacrAutopilot();
+      }),
     ]);
     for (const result of checks)
       if (result.status === "rejected") throw result.reason;

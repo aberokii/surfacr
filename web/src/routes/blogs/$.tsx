@@ -8,6 +8,8 @@ import { Suspense } from "react";
 import { getBlogPost } from "@/lib/content.functions";
 import browserCollections from "fumadocs-mdx:collections/browser";
 import { buildPageSeo } from "@/lib/seo";
+import { FaqList } from "@/components/surfacr-article";
+import type { FaqItem } from "@/lib/surfacr";
 
 export const Route = createFileRoute("/blogs/$")({
   loader: async ({ params }: { params: { _splat?: string } }) => {
@@ -20,13 +22,13 @@ export const Route = createFileRoute("/blogs/$")({
     const data = loaderData as
       | { title?: string; description?: string; url?: string }
       | undefined;
-    const title = data?.title ?? "OpenSEO Blog";
+    const title = data?.title ?? "Surfacr Blog";
     const description = data?.description;
     return buildPageSeo({
       title,
       description,
       path: data?.url ?? "/blogs",
-      titleSuffix: "OpenSEO Blog",
+      titleSuffix: "Surfacr Blog",
       ogType: "article",
     });
   },
@@ -87,6 +89,7 @@ function BlogPost() {
     description?: string;
     author: string;
     date: string;
+    faq: FaqItem[];
   };
 
   return (
@@ -99,6 +102,7 @@ function BlogPost() {
           date={data.date}
         />
         <Suspense>{clientMdxLoader.useContent(data.path)}</Suspense>
+        <FaqList items={data.faq} />
       </article>
 
       <div className="mx-auto max-w-5xl px-6 pb-12">

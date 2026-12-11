@@ -259,9 +259,10 @@ describe("a run", () => {
         "https://app.openseo.so/sign-up?domain=site.example&utm_source=seo-report&utm_medium=email&utm_content=openseo.so%2Fseo-report",
       source: "openseo.so/seo-report",
     });
-    const token = /^https:\/\/openseo\.so\/seo-report\/r\/([a-f0-9]{32})$/.exec(
-      reportUrl!,
-    )?.[1];
+    const token =
+      /^https:\/\/surfacr\.com\/seo-report\/r\/([a-f0-9]{32})$/.exec(
+        reportUrl!,
+      )?.[1];
     expect(await desk.report(token!)).toMatchObject({ site: "site.example" });
   });
 

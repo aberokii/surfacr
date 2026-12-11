@@ -1,10 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { LandingPage } from "@/components/landing-page";
+import { SurfacrHome } from "@/components/surfacr-home";
 import { buildPageSeo } from "@/lib/seo";
 
-const homeTitle = "OpenSEO - Open Source SEO Platform";
+const homeTitle =
+  "Surfacr - Get Found on Google and Quoted by ChatGPT, Pay Once";
 const homeDescription =
-  "OpenSEO is the open source alternative to Ahrefs and Semrush. Keyword research, backlinks, rank tracking, and site audits, billed by usage instead of a $100-plus monthly subscription. Self-host the software for free, or connect it to your AI agents over MCP.";
+  "Surfacr finds the questions where Google and AI assistants name your competitors instead of you, writes a sourced page for each, and ships it as a GitHub pull request or WordPress post. $99 once, on your own AI key, nothing to install.";
 
 export const Route = createFileRoute("/_marketing/")({
   head: () => {
@@ -12,7 +13,7 @@ export const Route = createFileRoute("/_marketing/")({
       title: homeTitle,
       description: homeDescription,
       path: "/",
-      imageAlt: "OpenSEO keyword research dashboard preview",
+      imageAlt: "Surfacr",
     });
 
     return {
@@ -32,5 +33,5 @@ export const Route = createFileRoute("/_marketing/")({
       ],
     };
   },
-  component: LandingPage,
+  component: SurfacrHome,
 });
