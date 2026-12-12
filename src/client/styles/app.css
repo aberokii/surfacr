@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
+@import "@fontsource-variable/hanken-grotesk";
 
 /* shadcn components here are built on Base UI. The shadcn variables below are
    the source of truth for theme colors. */
@@ -9,6 +10,9 @@
 
 @theme {
   --container-8xl: 88rem;
+  --font-sans:
+    "Hanken Grotesk Variable", ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", sans-serif;
 }
 
 @theme inline {
@@ -64,21 +68,21 @@
 :where(:root),
 [data-theme="openseo"] {
   color-scheme: light;
-  --radius: 0.5rem;
-  --background: oklch(95.5% 0 0);
-  --foreground: oklch(20% 0 0);
-  --card: oklch(100% 0 0);
-  --card-foreground: oklch(20% 0 0);
-  --popover: oklch(100% 0 0);
-  --popover-foreground: oklch(20% 0 0);
-  --primary: oklch(50% 0.12 262);
-  --primary-foreground: oklch(100% 0 0);
-  --secondary: oklch(97% 0 0);
-  --secondary-foreground: oklch(20% 0 0);
-  --muted: oklch(97% 0 0);
-  --muted-foreground: oklch(20% 0 0 / 60%);
-  --accent: oklch(97% 0 0);
-  --accent-foreground: oklch(20% 0 0);
+  --radius: 0.3rem;
+  --background: #e7eeee;
+  --foreground: #0b3c41;
+  --card: #f6f9f9;
+  --card-foreground: #0b3c41;
+  --popover: #fbfdfd;
+  --popover-foreground: #0b3c41;
+  --primary: #0d5359;
+  --primary-foreground: #f4f8f8;
+  --secondary: #dbe6e6;
+  --secondary-foreground: #0b3c41;
+  --muted: #dbe6e6;
+  --muted-foreground: rgb(11 60 65 / 64%);
+  --accent: #d3e1e1;
+  --accent-foreground: #0b3c41;
   --destructive: oklch(51% 0.2 25);
   --success: oklch(48% 0.15 145);
   --success-foreground: oklch(100% 0 0);
@@ -86,40 +90,40 @@
   --warning-foreground: oklch(25% 0.05 80);
   --info: oklch(70% 0.15 230);
   --info-foreground: oklch(100% 0 0);
-  --border: oklch(92% 0 0);
-  --input: oklch(82% 0 0);
-  --ring: oklch(50% 0.12 262);
-  --chart-1: oklch(57.5% 0.163 255.5);
-  --chart-2: oklch(67.1% 0.175 40.6);
-  --chart-3: oklch(66.9% 0.141 162.1);
-  --chart-4: oklch(76.4% 0.161 75.1);
-  --chart-5: oklch(71.6% 0.141 357.4);
-  --sidebar: oklch(91% 0 0);
-  --sidebar-foreground: oklch(20% 0 0);
-  --sidebar-primary: oklch(50% 0.12 262);
-  --sidebar-primary-foreground: oklch(100% 0 0);
-  --sidebar-accent: oklch(20% 0 0 / 8%);
-  --sidebar-accent-foreground: oklch(20% 0 0);
-  --sidebar-border: oklch(86% 0 0);
-  --sidebar-ring: oklch(50% 0.12 262);
+  --border: #c9d8d9;
+  --input: #a7bfc0;
+  --ring: #3f7d81;
+  --chart-1: #0d5359;
+  --chart-2: #b5867b;
+  --chart-3: #5e9a9e;
+  --chart-4: #c99a45;
+  --chart-5: #86709b;
+  --sidebar: #0d5359;
+  --sidebar-foreground: #e6f0f0;
+  --sidebar-primary: #cdaea6;
+  --sidebar-primary-foreground: #0b3c41;
+  --sidebar-accent: rgb(230 240 240 / 11%);
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: rgb(230 240 240 / 14%);
+  --sidebar-ring: #cdaea6;
 }
 
 [data-theme="openseo-dark"] {
   color-scheme: dark;
-  --background: oklch(18% 0 0);
-  --foreground: oklch(92% 0 0);
-  --card: oklch(23% 0 0);
-  --card-foreground: oklch(92% 0 0);
-  --popover: oklch(25% 0 0);
-  --popover-foreground: oklch(92% 0 0);
-  --primary: oklch(66% 0.12 262);
-  --primary-foreground: oklch(100% 0 0);
-  --secondary: oklch(28% 0 0);
-  --secondary-foreground: oklch(92% 0 0);
-  --muted: oklch(18% 0 0);
-  --muted-foreground: oklch(92% 0 0 / 60%);
-  --accent: oklch(28% 0 0);
-  --accent-foreground: oklch(92% 0 0);
+  --background: #06292d;
+  --foreground: #e3eeee;
+  --card: #0a373c;
+  --card-foreground: #e3eeee;
+  --popover: #0c4146;
+  --popover-foreground: #e3eeee;
+  --primary: #a9cdcf;
+  --primary-foreground: #06292d;
+  --secondary: #0f474c;
+  --secondary-foreground: #e3eeee;
+  --muted: #0a373c;
+  --muted-foreground: rgb(227 238 238 / 62%);
+  --accent: #0f474c;
+  --accent-foreground: #e3eeee;
   --destructive: oklch(74% 0.16 25);
   --success: oklch(65% 0.18 145);
   --success-foreground: oklch(100% 0 0);
@@ -127,22 +131,22 @@
   --warning-foreground: oklch(25% 0.05 80);
   --info: oklch(70% 0.15 230);
   --info-foreground: oklch(100% 0 0);
-  --border: oklch(30% 0 0);
-  --input: oklch(40% 0 0);
-  --ring: oklch(66% 0.12 262);
-  --chart-1: oklch(62.2% 0.161 255.1);
-  --chart-2: oklch(62.2% 0.173 40.1);
-  --chart-3: oklch(62.1% 0.128 163.1);
-  --chart-4: oklch(67% 0.143 73.2);
-  --chart-5: oklch(62.2% 0.171 0.8);
-  --sidebar: oklch(24% 0 0);
-  --sidebar-foreground: oklch(92% 0 0);
-  --sidebar-primary: oklch(66% 0.12 262);
-  --sidebar-primary-foreground: oklch(100% 0 0);
-  --sidebar-accent: oklch(100% 0 0 / 8%);
-  --sidebar-accent-foreground: oklch(92% 0 0);
-  --sidebar-border: oklch(31% 0 0);
-  --sidebar-ring: oklch(66% 0.12 262);
+  --border: #17525a;
+  --input: #22636a;
+  --ring: #a9cdcf;
+  --chart-1: #8fc0c3;
+  --chart-2: #cdaea6;
+  --chart-3: #5e9a9e;
+  --chart-4: #d9b166;
+  --chart-5: #a892bd;
+  --sidebar: #083e43;
+  --sidebar-foreground: #e3eeee;
+  --sidebar-primary: #cdaea6;
+  --sidebar-primary-foreground: #0b3c41;
+  --sidebar-accent: rgb(227 238 238 / 10%);
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: rgb(227 238 238 / 12%);
+  --sidebar-ring: #cdaea6;
 }
 
 :root {
@@ -348,4 +352,12 @@ html[data-theme="openseo-dark"] {
   --trend-tooltip-bg: oklch(21% 0.01 255 / 0.95);
   --trend-tooltip-border: oklch(40% 0.01 255 / 0.65);
   --trend-tooltip-shadow: oklch(0% 0 0 / 0.35);
+}
+
+/* Surfacr: page titles use the brand's thin, tight, uppercase display type. */
+.surfacr-title {
+  font-weight: 300;
+  letter-spacing: -0.045em;
+  line-height: 1;
+  text-transform: uppercase;
 }

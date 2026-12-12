@@ -153,9 +153,10 @@ export function Sidebar({
         <Link
           to="/"
           onClick={() => setOpenMobile(false)}
-          className="px-1 pb-2 text-base font-semibold text-sidebar-foreground"
+          className="flex items-center gap-2 px-1 pb-3 pt-1 text-lg font-light uppercase tracking-[-0.03em] text-sidebar-foreground"
         >
-          OpenSEO
+          <span aria-hidden="true" className="size-2.5 bg-sidebar-primary" />
+          Surfacr
         </Link>
         <ProjectSwitcher
           activeProjectId={projectId}
@@ -214,7 +215,7 @@ export function Sidebar({
 
 // Behind an Every App gateway, which owns sign-in, organizations, teams and
 // billing: the sidebar's first row links back to the gateway, and the footer
-// holds help and OpenSEO settings.
+// holds help and Surfacr settings.
 const everyApp = isEveryAppClientAuthMode();
 
 /**

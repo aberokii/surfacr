@@ -143,8 +143,12 @@ function MobileTopBar() {
   return (
     <div className="flex shrink-0 items-center gap-1 border-b border-border bg-card px-2 py-1.5 md:hidden">
       <SidebarTrigger aria-label="Toggle sidebar" />
-      <Link to="/" className="ml-1 font-semibold text-foreground">
-        OpenSEO
+      <Link
+        to="/"
+        className="ml-1 flex items-center gap-2 font-light uppercase tracking-[-0.03em] text-foreground"
+      >
+        <span aria-hidden="true" className="size-2 bg-[#cdaea6]" />
+        Surfacr
       </Link>
     </div>
   );
