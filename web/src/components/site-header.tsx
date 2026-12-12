@@ -113,7 +113,7 @@ export function SiteHeader() {
   }, [mobileMenuOpen]);
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-[#ded9d2] bg-[#f5f1ec]/95 backdrop-blur-xl">
+    <header className="sticky top-0 z-50 w-full border-b border-white/10 bg-[#0d5359]/90 text-[#f4f8f8] backdrop-blur-xl">
       <div className="relative mx-auto w-full max-w-[1232px] px-6">
         <nav
           aria-label="Main navigation"
@@ -121,8 +121,9 @@ export function SiteHeader() {
         >
           <Link
             to="/"
-            className="text-xl font-medium tracking-[-0.04em] hover:opacity-80 transition-opacity"
+            className="inline-flex items-center gap-2 text-lg font-light uppercase tracking-[-0.03em] transition-opacity hover:opacity-80"
           >
+            <span aria-hidden="true" className="h-2.5 w-2.5 bg-[#cdaea6]" />
             Surfacr
           </Link>
 
@@ -131,7 +132,7 @@ export function SiteHeader() {
               <a
                 key={item.href}
                 href={item.href}
-                className="text-sm font-medium text-neutral-600 transition-colors hover:text-neutral-900"
+                className="text-[13px] font-medium uppercase tracking-[0.06em] text-white/65 transition-colors hover:text-white"
               >
                 {item.label}
               </a>
@@ -145,19 +146,19 @@ export function SiteHeader() {
               aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
               aria-expanded={mobileMenuOpen}
               onClick={() => setMobileMenuOpen((open) => !open)}
-              className="-mr-2 inline-flex h-11 w-11 items-center justify-center rounded-full text-neutral-900 transition-colors hover:bg-[#ebe5dd] md:hidden"
+              className="-mr-2 inline-flex h-11 w-11 items-center justify-center text-white transition-colors hover:bg-white/10 md:hidden"
             >
               {mobileMenuOpen ? <CloseIcon /> : <MenuIcon />}
             </button>
             <a
               href={SIGNIN_URL}
-              className="hidden h-9 items-center gap-2 px-2 text-sm font-medium text-neutral-600 transition-colors hover:text-neutral-900 md:inline-flex"
+              className="hidden h-9 items-center gap-2 px-2 text-[13px] font-medium uppercase tracking-[0.06em] text-white/65 transition-colors hover:text-white md:inline-flex"
             >
               Sign in
             </a>
             <a
               href={CHECKOUT_URL}
-              className="hidden h-9 items-center rounded-lg bg-neutral-950 px-4 text-sm font-medium text-white transition-colors hover:bg-neutral-800 md:inline-flex"
+              className="hidden h-10 items-center bg-[#f4f8f8] px-4 text-[13px] font-medium uppercase tracking-[0.06em] text-[#0b3c41] transition-colors hover:bg-[#cdaea6] md:inline-flex"
             >
               Get it for ${LIFETIME.priceUsd}
             </a>
@@ -165,17 +166,17 @@ export function SiteHeader() {
         </nav>
 
         {mobileMenuOpen ? (
-          <div className="absolute inset-x-0 top-full h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-t border-[#ded9d2] bg-[#f5f1ec] px-6 pb-8 md:hidden">
+          <div className="absolute inset-x-0 top-full h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-t border-white/10 bg-[#0d5359] px-6 pb-8 md:hidden">
             <nav aria-label="Mobile navigation">
               {[...navLinks, ...compareLinks].map((item) => (
                 <a
                   key={item.href}
                   href={item.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="flex min-h-15 items-center justify-between gap-4 border-b border-[#ded9d2] text-[24px] font-medium tracking-[-0.02em] text-neutral-900 transition-colors active:text-neutral-500"
+                  className="flex min-h-15 items-center justify-between gap-4 border-b border-white/10 text-[24px] font-light uppercase tracking-[-0.03em] text-white transition-colors active:text-white/60"
                 >
                   {item.label}
-                  <span className="text-neutral-400">
+                  <span className="text-[#cdaea6]">
                     <ArrowRightIcon />
                   </span>
                 </a>
@@ -186,14 +187,14 @@ export function SiteHeader() {
               <a
                 href={CHECKOUT_URL}
                 onClick={() => setMobileMenuOpen(false)}
-                className="flex h-13 items-center justify-center rounded-xl bg-neutral-950 px-3 text-base font-medium text-white transition-colors hover:bg-neutral-800"
+                className="flex h-13 items-center justify-center bg-[#f4f8f8] px-3 text-sm font-medium uppercase tracking-[0.06em] text-[#0b3c41] transition-colors hover:bg-[#cdaea6]"
               >
                 Get lifetime access, ${LIFETIME.priceUsd}
               </a>
               <a
                 href={SIGNIN_URL}
                 onClick={() => setMobileMenuOpen(false)}
-                className="flex h-13 items-center justify-center rounded-xl border border-[#ded9d2] bg-white px-3 text-base font-medium text-neutral-800 transition-colors hover:border-neutral-900"
+                className="flex h-13 items-center justify-center border border-white/25 px-3 text-sm font-medium uppercase tracking-[0.06em] text-white transition-colors hover:bg-white/10"
               >
                 Sign in
               </a>
@@ -210,22 +211,22 @@ function CompareDropdown() {
     <div className="group relative">
       <button
         type="button"
-        className="inline-flex h-10 items-center text-sm font-medium text-neutral-600 transition-colors hover:text-neutral-900"
+        className="inline-flex h-10 items-center text-[13px] font-medium uppercase tracking-[0.06em] text-white/65 transition-colors hover:text-white"
       >
         Compare
       </button>
       <div className="pointer-events-none absolute left-0 top-[calc(100%-2px)] z-20 w-[280px] pt-2 opacity-0 transition group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:opacity-100">
-        <div className="rounded-lg border border-[var(--color-border-subtle)] bg-white p-3 shadow-xl shadow-neutral-900/10">
+        <div className="border border-white/15 bg-[#0b474d]/95 p-2 shadow-2xl shadow-black/30 backdrop-blur-xl">
           {compareLinks.map((item) => (
             <a
               key={item.href}
               href={item.href}
-              className="block rounded-md px-3 py-2.5 transition-colors hover:bg-[#f5f1ec]"
+              className="block px-3 py-2.5 transition-colors hover:bg-white/10"
             >
-              <span className="block text-sm font-semibold text-neutral-900">
+              <span className="block text-sm font-medium text-white">
                 {item.label}
               </span>
-              <span className="mt-0.5 block text-xs leading-relaxed text-neutral-600">
+              <span className="mt-0.5 block text-xs leading-relaxed text-white/60">
                 {item.description}
               </span>
             </a>

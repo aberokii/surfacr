@@ -1,10 +1,10 @@
 /**
- * Surfacr homepage. Reuses the landing canvas styles (landing-page.css) so
- * the page keeps the site's look; the copy comes from 06-offer.md.
+ * Surfacr homepage. The hero is an all-CSS scene (surfacr-home.css): frosted
+ * slabs, an arch and domes on a sea-teal canvas. Copy comes from 06-offer.md.
  */
 
 import type { ReactNode } from "react";
-import { Container, IconArrowRight } from "@/components/landing-page";
+import { IconArrowRight } from "@/components/landing-page";
 import { SiteFooter } from "@/components/site-footer";
 import { faqJsonLd, JsonLd } from "@/components/surfacr-article";
 import {
@@ -14,7 +14,7 @@ import {
   LIFETIME,
   LIFETIME_INCLUDES,
 } from "@/lib/surfacr";
-import "./landing-page.css";
+import "./surfacr-home.css";
 
 const STEPS = [
   {
@@ -81,265 +81,337 @@ const WONT_DO = [
   "Promise that ChatGPT will cite you",
 ];
 
-function Section({
-  id,
+function Glyph() {
+  return <span aria-hidden="true" className="sfr-glyph" />;
+}
+
+function Arrow({ size = 16 }: { size?: number }) {
+  return <IconArrowRight size={size} className="sfr-arrow" />;
+}
+
+function SectionHead({
+  kicker,
   title,
   intro,
-  children,
 }: {
-  id?: string;
-  title: string;
+  kicker: string;
+  title: ReactNode;
   intro?: ReactNode;
-  children: ReactNode;
 }) {
   return (
-    <section id={id} className="itc-section">
-      <Container>
-        <div className="itc-narrow">
-          <h2 className="itc-display-lg">{title}</h2>
-          {intro ? (
-            <p className="itc-subhead itc-muted" style={{ margin: "20px 0 0" }}>
-              {intro}
-            </p>
-          ) : null}
-        </div>
-        {children}
-      </Container>
-    </section>
+    <div className="sfr-section-head">
+      <div>
+        <p className="sfr-kicker">{kicker}</p>
+        <h2 className="sfr-display sfr-h2" style={{ marginTop: 18 }}>
+          {title}
+        </h2>
+      </div>
+      {intro ? <p className="sfr-lede">{intro}</p> : null}
+    </div>
   );
 }
 
-function Cards({ items }: { items: { title: string; body: string }[] }) {
+function Panels({
+  items,
+  columns,
+  numbered = false,
+}: {
+  items: { title: string; body: string }[];
+  columns: 2 | 3 | 4;
+  numbered?: boolean;
+}) {
   return (
-    <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-      {items.map((item) => (
-        <div key={item.title} className="itc-card p-5">
-          <h3 className="itc-card-title">{item.title}</h3>
-          <p className="itc-body-sm itc-muted" style={{ margin: "10px 0 0" }}>
-            {item.body}
-          </p>
+    <div className={`sfr-panels sfr-panels--${columns}`}>
+      {items.map((item, index) => (
+        <div key={item.title} className="sfr-panel">
+          {numbered ? (
+            <span className="sfr-panel-num">
+              {String(index + 1).padStart(2, "0")}
+            </span>
+          ) : null}
+          <h3>{item.title}</h3>
+          <p>{item.body}</p>
         </div>
       ))}
     </div>
   );
 }
 
+function HeroScene() {
+  return (
+    <div className="sfr-scene" aria-hidden="true">
+      <div className="sfr-grid" />
+      <div className="sfr-slab sfr-slab--a" />
+      <div className="sfr-slab sfr-slab--b" />
+      <div className="sfr-slab sfr-slab--e" />
+      <div className="sfr-arch" />
+      <div className="sfr-slab sfr-slab--c" />
+      <div className="sfr-slab sfr-slab--d" />
+      <div className="sfr-dome sfr-dome--1" />
+      <div className="sfr-dome sfr-dome--2" />
+      <div className="sfr-dome sfr-dome--3" />
+      <div className="sfr-square sfr-square--stone" />
+      <div className="sfr-square sfr-square--rose" />
+    </div>
+  );
+}
+
 export function SurfacrHome() {
   return (
-    <div className="itc">
-      <section className="itc-hero">
-        <Container>
-          <h1 className="itc-hero-title" style={{ margin: "0 auto" }}>
-            Get found on Google and quoted by ChatGPT. Pay once. Nothing to
-            install.
+    <div className="sfr">
+      <section className="sfr-hero">
+        <HeroScene />
+        <div className="sfr-hero-copy">
+          <h1 className="sfr-display sfr-hero-title">
+            Get found on <Glyph />
+            Google
+            <br />
+            and quoted by ChatGPT
+            <br />
+            Pay once
           </h1>
-          <p
-            className="itc-subhead itc-muted"
-            style={{ margin: "24px auto 0", maxWidth: 720 }}
-          >
+          <p className="sfr-hero-sub">
             Surfacr finds the questions where Google and AI assistants name your
             competitors instead of you, writes a sourced page for each, and
-            ships it as a GitHub pull request or a WordPress post, every week,
-            on its own. ${LIFETIME.priceUsd} once. Runs on your own AI key,
-            about {LIFETIME.costRange} a month.
+            ships it as a GitHub pull request or a WordPress post. Every week,
+            on its own.
           </p>
-          <div className="itc-hero-ctas">
-            <a
-              href={CHECKOUT_URL}
-              className="itc-btn itc-btn-primary itc-btn-lg"
-            >
-              Get lifetime access, ${LIFETIME.priceUsd}
-              <IconArrowRight size={18} className="itc-arrow" />
+          <div className="sfr-hero-ctas">
+            <a href={CHECKOUT_URL} className="sfr-btn sfr-btn--solid">
+              Lifetime access, ${LIFETIME.priceUsd}
+              <Arrow />
             </a>
             <a
               href="/tools/ai-crawler-check"
-              className="itc-btn itc-btn-secondary itc-btn-lg"
+              className="sfr-btn sfr-btn--glass"
             >
-              Can AI read your site? Free check
+              Can AI read your site?
             </a>
           </div>
-          <p className="itc-caption itc-subtle" style={{ marginTop: 16 }}>
-            {LIFETIME.refundDays}-day refund, no questions. EUR{" "}
-            {LIFETIME.priceEur} in the EU.
+          <p className="sfr-hero-note sfr-mono">
+            Once, not monthly · Your own AI key, about {LIFETIME.costRange}/mo ·{" "}
+            {LIFETIME.refundDays}-day refund
           </p>
-        </Container>
+        </div>
       </section>
 
-      <Section
-        id="how-it-works"
-        title="5 minutes of setup, then leave it"
-        intro="Three steps, once. After that Surfacr runs on a daily schedule and does one small piece of work at a time."
-      >
-        <ol className="mt-8 grid gap-4 md:grid-cols-3">
-          {STEPS.map((step, index) => (
-            <li key={step.title} className="itc-card p-5">
-              <span className="font-mono text-sm text-[var(--color-brand-accent)]">
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              <h3 className="itc-card-title mt-2">{step.title}</h3>
-              <p
-                className="itc-body-sm itc-muted"
-                style={{ margin: "10px 0 0" }}
-              >
-                {step.body}
-              </p>
-            </li>
-          ))}
-        </ol>
-        <div className="itc-card mt-4 p-5">
-          <h3 className="itc-card-title">Then, on its own:</h3>
-          <ul className="mt-3 grid gap-2 md:grid-cols-2">
-            {AFTER_SETUP.map((item) => (
-              <li key={item} className="itc-body-sm itc-muted flex gap-2.5">
-                <span
-                  aria-hidden="true"
-                  className="mt-[8px] h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-brand-accent)]"
-                />
+      <section id="how-it-works" className="sfr-section">
+        <div className="sfr-wrap">
+          <SectionHead
+            kicker="Setup"
+            title={
+              <>
+                Five minutes
+                <br />
+                then leave it
+              </>
+            }
+            intro="Three steps, once. After that Surfacr runs on a daily schedule and does one small piece of work at a time."
+          />
+          <Panels items={STEPS} columns={3} numbered />
+          <ol className="sfr-loop">
+            {AFTER_SETUP.map((item, index) => (
+              <li key={item}>
+                <span>Then · {String(index + 1).padStart(2, "0")}</span>
                 {item}
               </li>
             ))}
-          </ul>
+          </ol>
         </div>
-      </Section>
-
-      <Section
-        title="Built for the site you already have"
-        intro="Nothing runs on your site, so it adds no weight to your pages and nothing for you to maintain."
-      >
-        <Cards items={PLATFORMS} />
-      </Section>
-
-      <Section
-        title="Made to run for years without you"
-        intro="A lifetime product has to keep working when nobody is watching. Surfacr depends only on stable, versioned APIs: WordPress's REST API, GitHub's REST API, signed webhooks and OpenRouter's chat API."
-      >
-        <Cards items={LEAVE_IT} />
-      </Section>
-
-      <Section
-        title="Google first, AI answers too"
-        intro={
-          <>
-            AI assistants still send a small share of web traffic: about 0.32%
-            in 2026, against 42.75% from organic search, according to{" "}
-            <a
-              href="https://seranking.com/blog/ai-traffic-research-study/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="itc-inline-link"
-            >
-              SE Ranking's traffic study
-            </a>
-            . So every page is written to rank on Google as well as to be quoted
-            by ChatGPT, Perplexity, Gemini and Google's AI Overviews.
-          </>
-        }
-      >
-        <div className="mt-8 grid gap-4 md:grid-cols-2">
-          <div className="itc-card p-5">
-            <h3 className="itc-card-title">What Surfacr won't do</h3>
-            <ul className="mt-3 space-y-2">
-              {WONT_DO.map((item) => (
-                <li key={item} className="itc-body-sm itc-muted">
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="itc-card p-5">
-            <h3 className="itc-card-title">Customer Zero: our own site</h3>
-            <p className="itc-body-sm itc-muted" style={{ margin: "10px 0 0" }}>
-              We run Surfacr on this website with our own key, and log every
-              page it writes, the question it targets, what it cost, and what
-              happened. Ranking and citation results take weeks, and the log
-              shows "no change yet" when that's the truth.
-            </p>
-            <a href="/customer-zero" className="itc-textlink mt-4 inline-flex">
-              Read the log <IconArrowRight size={15} className="itc-arrow" />
-            </a>
-          </div>
-        </div>
-      </Section>
-
-      <Section
-        title={`$${LIFETIME.priceUsd} once. Everything included.`}
-        intro="One license, no tiers, no renewals. Your OpenRouter key pays for the AI work directly, with no markup from us."
-      >
-        <div className="mt-8 grid gap-4 md:grid-cols-2">
-          <div className="itc-card p-6">
-            <p className="text-4xl font-semibold tracking-tight">
-              ${LIFETIME.priceUsd}{" "}
-              <span className="text-base font-normal itc-muted">
-                once (EUR {LIFETIME.priceEur} in the EU)
-              </span>
-            </p>
-            <ul className="mt-5 space-y-2">
-              {LIFETIME_INCLUDES.map((item) => (
-                <li key={item} className="itc-body-sm itc-muted flex gap-2.5">
-                  <span
-                    aria-hidden="true"
-                    className="mt-[8px] h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-brand-accent)]"
-                  />
-                  {item}
-                </li>
-              ))}
-            </ul>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <a href={CHECKOUT_URL} className="itc-btn itc-btn-primary">
-                Get lifetime access
-                <IconArrowRight size={16} className="itc-arrow" />
-              </a>
-              <a href="/pricing" className="itc-btn itc-btn-secondary">
-                Pricing and API costs
-              </a>
-            </div>
-          </div>
-          <div className="itc-card p-6">
-            <h3 className="itc-card-title">The guarantee</h3>
-            {GUARANTEE.map((item) => (
-              <p
-                key={item.title}
-                className="itc-body-sm itc-muted"
-                style={{ margin: "12px 0 0" }}
-              >
-                <strong className="text-neutral-950">{item.title}</strong>{" "}
-                {item.body}
-              </p>
-            ))}
-            <a
-              href="/refund-and-lifetime-policy"
-              className="itc-textlink mt-4 inline-flex"
-            >
-              Refund and lifetime policy{" "}
-              <IconArrowRight size={15} className="itc-arrow" />
-            </a>
-          </div>
-        </div>
-      </Section>
-
-      <section className="itc-section">
-        <Container>
-          <div className="itc-faq">
-            <h2 className="itc-display-lg">Questions</h2>
-            <dl>
-              {CORE_FAQ.map((item) => (
-                <div key={item.q}>
-                  <dt>{item.q}</dt>
-                  <dd>{item.a}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-          <JsonLd data={faqJsonLd(CORE_FAQ)} />
-        </Container>
       </section>
 
-      <footer className="itc-footer">
-        <Container>
-          <div className="itc-sitefooter" style={{ padding: "48px 0 40px" }}>
-            <SiteFooter />
+      <section className="sfr-section">
+        <div className="sfr-wrap">
+          <SectionHead
+            kicker="Platforms"
+            title={
+              <>
+                Built for the site
+                <br />
+                you already <Glyph />
+                have
+              </>
+            }
+            intro="Nothing runs on your site, so it adds no weight to your pages and nothing for you to maintain."
+          />
+          <Panels items={PLATFORMS} columns={3} />
+        </div>
+      </section>
+
+      <section className="sfr-section">
+        <div className="sfr-wrap">
+          <SectionHead
+            kicker="Lifetime"
+            title={
+              <>
+                Made to run
+                <br />
+                for years without you
+              </>
+            }
+            intro="A lifetime product has to keep working when nobody is watching. Surfacr depends only on stable, versioned APIs: WordPress's REST API, GitHub's REST API, signed webhooks and OpenRouter's chat API."
+          />
+          <Panels items={LEAVE_IT} columns={4} />
+        </div>
+      </section>
+
+      <section className="sfr-section">
+        <div className="sfr-wrap">
+          <SectionHead
+            kicker="Honest by default"
+            title={
+              <>
+                Google first
+                <br />
+                AI answers too
+              </>
+            }
+            intro={
+              <>
+                AI assistants still send a small share of web traffic: about
+                0.32% in 2026, against 42.75% from organic search, according to{" "}
+                <a
+                  href="https://seranking.com/blog/ai-traffic-research-study/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="sfr-inline-link"
+                >
+                  SE Ranking's traffic study
+                </a>
+                . So every page is written to rank on Google as well as to be
+                quoted by ChatGPT, Perplexity, Gemini and Google's AI Overviews.
+              </>
+            }
+          />
+          <div className="sfr-panels sfr-panels--2">
+            <div className="sfr-panel">
+              <h3>What Surfacr won't do</h3>
+              <ul className="sfr-list sfr-list--dark sfr-list--x">
+                {WONT_DO.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
+            <div className="sfr-panel">
+              <h3>Customer Zero: our own site</h3>
+              <p>
+                We run Surfacr on this website with our own key, and log every
+                page it writes, the question it targets, what it cost, and what
+                happened. Ranking and citation results take weeks, and the log
+                shows "no change yet" when that's the truth.
+              </p>
+              <p style={{ marginTop: 24 }}>
+                <a href="/customer-zero" className="sfr-textlink">
+                  Read the log <Arrow size={14} />
+                </a>
+              </p>
+            </div>
           </div>
-        </Container>
+        </div>
+      </section>
+
+      <section id="pricing" className="sfr-section">
+        <div className="sfr-wrap">
+          <SectionHead
+            kicker="Price"
+            title={
+              <>
+                One price
+                <br />
+                everything <Glyph />
+                included
+              </>
+            }
+            intro="One license, no tiers, no renewals. Your OpenRouter key pays for the AI work directly, with no markup from us."
+          />
+          <div className="sfr-price">
+            <div className="sfr-slabcard sfr-slabcard--arch">
+              <p className="sfr-display sfr-price-figure">
+                ${LIFETIME.priceUsd}
+                <small className="sfr-mono">ONCE</small>
+              </p>
+              <p style={{ margin: "4px 0 0" }}>
+                EUR {LIFETIME.priceEur} in the EU. Lifetime access.
+              </p>
+              <ul className="sfr-list">
+                {LIFETIME_INCLUDES.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+              <div
+                className="sfr-hero-ctas"
+                style={{ justifyContent: "flex-start" }}
+              >
+                <a href={CHECKOUT_URL} className="sfr-btn sfr-btn--solid">
+                  Get lifetime access <Arrow />
+                </a>
+                <a href="/pricing" className="sfr-btn sfr-btn--glass">
+                  API costs explained
+                </a>
+              </div>
+            </div>
+            <div
+              className="sfr-panel"
+              style={{ padding: "clamp(28px, 4vw, 44px)" }}
+            >
+              <p className="sfr-kicker">The guarantee</p>
+              {GUARANTEE.map((item) => (
+                <p key={item.title}>
+                  <strong style={{ color: "#f4f8f8", fontWeight: 500 }}>
+                    {item.title}
+                  </strong>{" "}
+                  {item.body}
+                </p>
+              ))}
+              <p style={{ marginTop: 28 }}>
+                <a href="/refund-and-lifetime-policy" className="sfr-textlink">
+                  Refund and lifetime policy <Arrow size={14} />
+                </a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="sfr-section">
+        <div className="sfr-wrap">
+          <SectionHead kicker="FAQ" title="Questions" />
+          <div className="sfr-faq">
+            {CORE_FAQ.map((item) => (
+              <details key={item.q}>
+                <summary>{item.q}</summary>
+                <p>{item.a}</p>
+              </details>
+            ))}
+          </div>
+          <JsonLd data={faqJsonLd(CORE_FAQ)} />
+        </div>
+      </section>
+
+      <section className="sfr-closing sfr-section">
+        <div className="sfr-dome" aria-hidden="true" />
+        <div className="sfr-wrap">
+          <h2 className="sfr-display sfr-closing-title">
+            Plug it in
+            <br />
+            <Glyph />
+            leave it
+          </h2>
+          <div className="sfr-hero-ctas">
+            <a href={CHECKOUT_URL} className="sfr-btn sfr-btn--solid">
+              Get Surfacr for ${LIFETIME.priceUsd} <Arrow />
+            </a>
+            <a href="/byok" className="sfr-btn sfr-btn--glass">
+              How your own key works
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <footer className="sfr-footer">
+        <div className="sfr-wrap">
+          <SiteFooter />
+        </div>
       </footer>
     </div>
   );

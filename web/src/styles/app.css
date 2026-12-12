@@ -2,13 +2,20 @@
 @import "fumadocs-ui/css/neutral.css";
 @import "fumadocs-ui/css/preset.css";
 
+/* Surfacr palette: deep sea teal, frosted pale-teal glass, dusty rose accents. */
 @theme {
-  --color-brand: #111111;
-  --color-brand-muted: #66625e;
-  --color-brand-accent: #ff5600;
-  --color-surface: #f5f1ec;
-  --color-surface-raised: #ffffff;
-  --color-border-subtle: #d8d1c8;
+  --font-sans: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --color-brand: #0b3c41;
+  --color-brand-muted: #4c6e71;
+  --color-brand-accent: #a8746a;
+  --color-surface: #e7eeee;
+  --color-surface-raised: #f6f9f9;
+  --color-border-subtle: #c4d4d5;
+  --color-sea: #0d5359;
+  --color-sea-deep: #083e43;
+  --color-mist: #c4d6d7;
+  --color-rose: #cdaea6;
 }
 
 /* Marketing and blog pages are light-only, but RootProvider still toggles `.dark`
@@ -59,7 +66,7 @@ body {
   background: var(--color-fd-background);
   color: var(--color-fd-foreground);
   font-family:
-    Inter,
+    "Hanken Grotesk",
     ui-sans-serif,
     system-ui,
     -apple-system,
@@ -67,4 +74,29 @@ body {
     "Segoe UI",
     sans-serif;
   overflow-x: clip;
+}
+
+/* Inner marketing pages share the homepage's thin, tight, uppercase headline. */
+.sfr-inner h1 {
+  color: var(--color-brand);
+  font-weight: 300;
+  letter-spacing: -0.05em;
+  line-height: 0.98;
+  text-transform: uppercase;
+}
+
+.sfr-inner h2 {
+  color: var(--color-brand);
+  letter-spacing: -0.02em;
+}
+
+/* Primary buttons on inner pages use deep sea instead of black. */
+.sfr-inner .bg-neutral-950,
+.sfr-inner .bg-black {
+  background-color: var(--color-sea-deep);
+}
+
+.sfr-inner .bg-neutral-950:hover,
+.sfr-inner .bg-black:hover {
+  background-color: var(--color-brand);
 }

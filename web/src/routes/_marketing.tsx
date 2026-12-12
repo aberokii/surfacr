@@ -20,15 +20,15 @@ function MarketingLayout() {
   // every other marketing page gets the shared marketing canvas and footer.
   const isHome = pathname === "/";
 
-  // On the landing route, paint html/body cream so the area behind the
+  // On the landing route, paint html/body sea teal so the area behind the
   // header and any overscroll matches the landing canvas.
   useEffect(() => {
     if (!isHome) return;
     const root = document.documentElement;
     const prevRoot = root.style.backgroundColor;
     const prevBody = document.body.style.backgroundColor;
-    root.style.backgroundColor = "#f5f1ec";
-    document.body.style.backgroundColor = "#f5f1ec";
+    root.style.backgroundColor = "#0d5359";
+    document.body.style.backgroundColor = "#0d5359";
     return () => {
       root.style.backgroundColor = prevRoot;
       document.body.style.backgroundColor = prevBody;
@@ -42,7 +42,7 @@ function MarketingLayout() {
       {isHome ? (
         <Outlet />
       ) : (
-        <div className="mx-auto max-w-5xl px-6 py-16 md:py-24">
+        <div className="sfr-inner mx-auto max-w-5xl px-6 py-16 md:py-24">
           <Outlet />
           <MarketingFooter />
         </div>
